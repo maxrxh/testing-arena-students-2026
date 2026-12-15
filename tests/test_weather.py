@@ -21,7 +21,15 @@ def test_parse_time_24():
         parse_time("24:00")
 def test_parse_time_minutes():
     with pytest.raises(ValueError):
-        parse_time(":60")
+        parse_time("00:60")
+def test_parse_time_numbers():
+    with pytest.raises(ValueError):
+        parse_time("a4:56")
+
+
+
+
+#^^^----Testing area
 
 def test_parse_measurement_regular_line():
     assert parse_measurement("Köln;14:21;21.7") == ("Köln", 861, 21.7)
