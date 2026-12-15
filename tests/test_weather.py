@@ -73,3 +73,8 @@ def test_hottest_measurement_with_unique_maximum():
     ]
 
     assert hottest_measurement(measurements) == ("Düsseldorf", 720, 25.0)
+
+def test_hot_empty():
+    measurements = []
+    with pytest.raises(ValueError):
+        hottest_measurement(measurements)
