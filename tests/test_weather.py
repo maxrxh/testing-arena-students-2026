@@ -27,7 +27,7 @@ def test_parse_time_numbers():
         parse_time("a4:56")
 def test_parse_measurements():
     with pytest.raises(ValueError):
-        parse_measurement(456)
+        parse_measurement("Köln,14:21;21.8 ")
 
 
 
