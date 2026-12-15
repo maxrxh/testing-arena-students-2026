@@ -53,11 +53,11 @@ def test_filter_by_temperature_regular_values():
 
 def test_average_temperature_regular_values():
     measurements = [
-        ("Köln", 600, 10.0),
+        (700, 600, 10.0),
         ("Köln", 720, 20.0),
     ]
-
-    assert average_temperature(measurements, "Köln") == 15.0
+    with pytest.rasies(ValueError):
+        assert average_temperature(measurements, "Köln")
 
 def test_average_temp0():
     with pytest.raises(ValueError):
@@ -78,3 +78,4 @@ def test_hot_empty():
     measurements = []
     with pytest.raises(ValueError):
         hottest_measurement(measurements)
+
