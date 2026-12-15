@@ -25,6 +25,9 @@ def test_parse_time_minutes():
 def test_parse_time_numbers():
     with pytest.raises(ValueError):
         parse_time("a4:56")
+def test_parse_measurements():
+    with pytest.raises(ValueError):
+        parse_measurement(456)
 
 
 
