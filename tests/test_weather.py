@@ -59,6 +59,11 @@ def test_average_temperature_regular_values():
 
     assert average_temperature(measurements, "Köln") == 15.0
 
+def test_average_temp0():
+    with pytest.raises(ZeroDivisionError):
+        measurements = []
+
+
 
 def test_hottest_measurement_with_unique_maximum():
     measurements = [
